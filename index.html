@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="auth" class="center">
+  <div class="card">
+    <h2>Login</h2>
+    <input id="user" placeholder="Usuario">
+    <input id="pass" type="password" placeholder="Contraseña">
+    <button onclick="Auth.login()">Entrar</button>
+
+    <h3>Registro</h3>
+    <input id="newUser" placeholder="Usuario">
+    <input id="newPass" type="password" placeholder="Contraseña">
+    <button onclick="Auth.register()">Crear cuenta</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+
+  <aside>
+    <h2>📊 Sistema</h2>
+    <button onclick="UI.show('dashboard')">Dashboard</button>
+    <button onclick="UI.show('inventory')">Inventario</button>
+    <button onclick="UI.show('sales')">Ventas</button>
+    <button onclick="Auth.logout()">Salir</button>
+  </aside>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <h2>Resumen</h2>
+      <p id="totalProducts"></p>
+      <p id="totalSales"></p>
+    </section>
+
+    <!-- INVENTARIO -->
+    <section id="inventory" class="hidden">
+      <h2>Inventario</h2>
+
+      <input id="pName" placeholder="Producto">
+      <input id="pPrice" type="number" placeholder="Precio">
+      <input id="pStock" type="number" placeholder="Stock">
+      <button onclick="Inventory.add()">Agregar</button>
+
+      <ul id="invList"></ul>
+    </section>
+
+    <!-- VENTAS -->
+    <section id="sales" class="hidden">
+      <h2>Ventas</h2>
+
+      <select id="saleSelect"></select>
+      <input id="saleQty" type="number" placeholder="Cantidad">
+      <button onclick="Sales.sell()">Vender</button>
+
+      <h3>Historial</h3>
+      <ul id="salesList"></ul>
+    </section>
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
